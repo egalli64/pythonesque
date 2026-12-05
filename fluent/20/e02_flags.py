@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 POP20_CC: list[str] = 'CN IN US ID BR PK NG BD RU JP MX PH VN ET EG DE IR TR CD FR'.split()
 BASE_URL = 'https://www.fluentpython.com/data/flags'
 DEST_DIR = Path('downloaded')
-REQUEST_TIMEOUT = 0.75
+REQUEST_TIMEOUT = 2.5
 
 
 def save_flag(img: bytes, filename: str) -> None:
