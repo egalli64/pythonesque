@@ -1,22 +1,26 @@
 """
-CodeEval Prime Palindrome
-author: Manny egalli64@gmail.com
+Prime Palindrome - https://www.codeeval.com/open_challenges/3/
+
 info: http://thisthread.blogspot.com/2017/02/codeeval-prime-palindrome.html
-      https://www.codeeval.com/open_challenges/3/
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
 PRIMES = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
 
 
-def is_prime(value):
+def is_small_prime(value: int) -> bool:
     for prime in PRIMES:
-        if prime**2 > value:
+        if prime ** 2 > value:
             break
         if value % prime == 0:
             return False
 
     return True
 
-for candidate in range(989, 100, -2):
-    if (candidate // 100 == candidate % 10) and is_prime(candidate):
-        print(candidate)
-        break
+
+def solution() -> int:
+    """Find the largest prime palindrome below 1000"""
+    for candidate in range(999, 100, -2):
+        if (candidate // 100 == candidate % 10) and is_small_prime(candidate):
+            return candidate
+
+    raise ValueError("Unexpected")
