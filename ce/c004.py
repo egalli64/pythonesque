@@ -1,5 +1,5 @@
 """
-Sum of Primes - https://www.codeeval.com/open_challenges/4/
+CodeEval Sum of Primes - https://www.codeeval.com/open_challenges/4/
 
 info: http://thisthread.blogspot.com/2017/02/codeeval-sum-of-primes.html
 My repo: https://github.com/egalli64/pythonesque folder ce

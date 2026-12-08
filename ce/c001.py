@@ -1,5 +1,5 @@
 """
-Fizz Buzz - https://www.codeeval.com/open_challenges/1/
+CodeEval Fizz Buzz - https://www.codeeval.com/open_challenges/1/
 
 info: http://thisthread.blogspot.com/2017/01/fizz-buzz.html
 My repo: https://github.com/egalli64/pythonesque folder ce

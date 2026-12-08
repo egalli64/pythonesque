@@ -1,5 +1,5 @@
 """
-Detecting Cycles - https://www.codeeval.com/open_challenges/5/
+CodeEval Detecting Cycles - https://www.codeeval.com/open_challenges/5/
 
 info: http://thisthread.blogspot.com/2017/02/codeeval-detecting-cycles.html
 My repo: https://github.com/egalli64/pythonesque folder ce

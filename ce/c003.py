@@ -1,5 +1,5 @@
 """
-Prime Palindrome - https://www.codeeval.com/open_challenges/3/
+CodeEval Prime Palindrome - https://www.codeeval.com/open_challenges/3/
 
 info: http://thisthread.blogspot.com/2017/02/codeeval-prime-palindrome.html
 My repo: https://github.com/egalli64/pythonesque folder ce

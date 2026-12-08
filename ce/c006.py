@@ -1,5 +1,5 @@
 """
-Longest Common Subsequence - https://www.codeeval.com/open_challenges/6/
+CodeEval Longest Common Subsequence - https://www.codeeval.com/open_challenges/6/
 
 info: http://thisthread.blogspot.com/2017/02/codeeval-longest-common-subsequence.html
 My repo: https://github.com/egalli64/pythonesque folder ce
