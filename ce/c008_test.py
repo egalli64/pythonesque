@@ -1,17 +1,12 @@
 """
-CodeEval Reverse Words
-author: Manny egalli64@gmail.com
+Reverse Words - https://www.codeeval.com/open_challenges/8/
+
 info: http://thisthread.blogspot.com/2017/02/codeeval-reverse-words.html
-      https://www.codeeval.com/open_challenges/8/
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
-import unittest
 from c008 import solution
 
 
-class TestCodeEval(unittest.TestCase):
-
-    def test_provided_1(self):
-        self.assertEqual('World Hello', solution('Hello World'))
-
-if __name__ == '__main__':
-    unittest.main()
+class TestCodeEval:
+    def test_given_1(self):
+        assert solution('Hello World') == 'World Hello'
