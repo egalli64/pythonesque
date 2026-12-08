@@ -1,20 +1,15 @@
 """
-CodeEval Longest Common Subsequence
-author: Manny egalli64@gmail.com
+Longest Common Subsequence - https://www.codeeval.com/open_challenges/6/
+
 info: http://thisthread.blogspot.com/2017/02/codeeval-longest-common-subsequence.html
-      https://www.codeeval.com/open_challenges/6/
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
-import unittest
 from c006 import solution
 
 
-class TestCodeEval(unittest.TestCase):
-
-    def test_provided_1(self):
-        self.assertEqual('MJAU', solution('XMJYAUZ;MZJAWXU'))
+class TestCodeEval:
+    def test_given_1(self):
+        assert solution('XMJYAUZ;MZJAWXU') == 'MJAU'
 
     def test_simple(self):
-        self.assertEqual('HI', solution('AHOI;HI'))
-
-if __name__ == '__main__':
-    unittest.main()
+        assert solution('AHOI;HI') == 'HI'
