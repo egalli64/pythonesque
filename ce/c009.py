@@ -1,24 +1,14 @@
 """
-CodeEval Stack Implementation
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/9/
+CodeEval Stack Implementation - https://www.codeeval.com/open_challenges/9/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
-import sys
 
 
-def solution(line):
+def solution(line: str) -> str:
+    """Given a sequence of integers, return the alternated values starting from the last one."""
     data = line.split()
     result = []
-    for i in range(-1, -(len(data)+1), -2):
+    for i in range(-1, -(len(data) + 1), -2):
         result.append(data[i])
     return ' '.join(result)
-
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        for test in test_cases:
-            print(solution(test.rstrip('\n')))
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
