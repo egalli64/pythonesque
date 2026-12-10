@@ -1,16 +1,10 @@
 """
-CodeEval Lowercase
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/20/
-"""
-import sys
+CodeEval Lowercase - https://www.codeeval.com/open_challenges/20/
 
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        for test in test_cases:
-            print(test.rstrip('\n').lower())
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
+My repo: https://github.com/egalli64/pythonesque folder ce
+"""
+
+
+def solution(line: str) -> str:
+    """Convert a string to lowercase."""
+    return line.lower()
