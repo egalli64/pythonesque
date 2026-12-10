@@ -1,20 +1,14 @@
 """
-CodeEval Multiples of a Number
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/18/
+CodeEval Multiples of a Number - https://www.codeeval.com/open_challenges/18/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
-import unittest
 from c018 import solution
 
 
-class TestCodeEval(unittest.TestCase):
+class TestCodeEval:
+    def test_given_1(self) -> None:
+        assert solution('13,8') == 16
 
-    def test_provided_1(self):
-        self.assertEqual(16, solution('13,8'))
-
-    def test_provided_2(self):
-        self.assertEqual(32, solution('17,16'))
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_given_2(self) -> None:
+        assert solution('17,16') == 32
