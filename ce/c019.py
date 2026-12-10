@@ -1,23 +1,13 @@
 """
-CodeEval Bit Positions
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/19/
+CodeEval Bit Positions - https://www.codeeval.com/open_challenges/19/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
-import sys
 
 
-def solution(line):
+def solution(line: str) -> str:
+    """Given an integer and two positions 1-based, check if the bits in those positions are the same."""
     n, *bits = map(int, line.split(','))
-    b1 = bool(n & 2 ** (bits[0]-1))
-    b2 = bool(n & 2 ** (bits[1]-1))
-    return str(not(b1 ^ b2)).lower()
-
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        for test in test_cases:
-            print(solution(test.rstrip('\n')))
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
+    b1 = (n >> (bits[0] - 1)) & 1
+    b2 = (n >> (bits[1] - 1)) & 1
+    return str(b1 == b2).lower()
