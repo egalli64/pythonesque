@@ -1,25 +1,20 @@
 """
-CodeEval Number of Ones
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/16/
+CodeEval Number of Ones - https://www.codeeval.com/open_challenges/16/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
-import sys
 
 
-def solution(value):
+def solution(value: int) -> int:
+    """Get the number of bits set to 1 in the internal representation of a given integer"""
+    return value.bit_count()
+
+
+def by_hand_solution(value: int) -> int:
+    n = abs(value)
+
     result = 0
-    while value:
-        if value & 1:
-            result += 1
-        value >>= 1
+    while n:
+        result += n & 1
+        n >>= 1
     return result
-
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        for test in test_cases:
-            print(solution(int(test.rstrip('\n'))))
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
