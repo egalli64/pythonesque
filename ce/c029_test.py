@@ -1,5 +1,5 @@
 """
-CodeEval String Searching - https://www.codeeval.com/open_challenges/29/
+CodeEval Unique Elements - https://www.codeeval.com/open_challenges/29/
 
 My repo: https://github.com/egalli64/pythonesque folder ce
 """

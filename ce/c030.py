@@ -1,22 +1,13 @@
 """
-CodeEval Set Intersection
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/30/
+CodeEval Set Intersection - https://www.codeeval.com/open_challenges/30/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+
+Given two sorted lists of integer, return their sorted intersection.
 """
-import sys
 
 
-def solution(line):
+def solution(line: str) -> str:
     left, right = [x.split(',') for x in line.split(';')]
     result = [x for x in left if x in right]
     return ','.join(result)
-
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        for test in test_cases:
-            print(solution(test.rstrip('\n')))
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
