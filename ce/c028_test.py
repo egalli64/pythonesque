@@ -1,57 +1,50 @@
 """
-CodeEval String Searching
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/28/
+CodeEval String Searching - https://www.codeeval.com/open_challenges/28/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
-import unittest
 from c028 import solution
 
 
-class TestCodeEval(unittest.TestCase):
+class TestCodeEval:
+    def test_given_1(self) -> None:
+        assert solution('Hello,ell') is True
 
-    def test_provided_1(self):
-        self.assertEqual(True, solution('Hello,ell'))
+    def test_given_2(self) -> None:
+        assert solution('This is good, is') is True
 
-    def test_provided_2(self):
-        self.assertEqual(True, solution('This is good, is'))
+    def test_given_3(self) -> None:
+        assert solution('CodeEval,C*Eval') is True
 
-    def test_provided_3(self):
-        self.assertEqual(True, solution('CodeEval,C*Eval'))
+    def test_given_4(self) -> None:
+        assert solution('Old,Young') is False
 
-    def test_provided_4(self):
-        self.assertEqual(False, solution('Old,Young'))
+    def test_escape_beg(self) -> None:
+        assert solution(r'* is star,\*') is True
 
-    def test_escape_beg(self):
-        self.assertEqual(True, solution('* is star,\*'))
+    def test_escape_end(self) -> None:
+        assert solution(r'little *,\*') is True
 
-    def test_escape_end(self):
-        self.assertEqual(True, solution('little *,\*'))
+    def test_escape_mid(self) -> None:
+        assert solution(r'a *!,\*') is True
 
-    def test_escape_mid(self):
-        self.assertEqual(True, solution('a *!,\*'))
+    def test_escape_plus(self) -> None:
+        assert solution('Star,*r') is True
 
-    def test_escape_plus(self):
-        self.assertEqual(True, solution('Star,*r'))
+    def test_escape_plus_neg(self) -> None:
+        assert solution('Star,*k') is False
 
-    def test_escape_plus_neg(self):
-        self.assertEqual(False, solution('Star,*k'))
+    def test_both_kind_of(self) -> None:
+        assert solution(r'Little *!,L*\*!') is True
 
-    def test_both_kind_of(self):
-        self.assertEqual(True, solution('Little *!,L*\*!'))
+    def test_escape_missing(self) -> None:
+        assert solution(r'A star,\*') is False
 
-    def test_escape_missing(self):
-        self.assertEqual(False, solution('A star,\*'))
+    def test_plain_quasi(self) -> None:
+        assert solution('Hello,elp') is False
 
-    def test_plain_quasi(self):
-        self.assertEqual(False, solution('Hello,elp'))
+    def test_anything(self) -> None:
+        assert solution('Hello,*') is True
 
-    def test_anything(self):
-        self.assertEqual(True, solution('Hello,*'))
-
-    def test_anything_empty(self):
-        self.assertEqual(True, solution(',*'))
-
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_anything_empty(self) -> None:
+        assert solution(',*') is True
