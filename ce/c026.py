@@ -1,8 +1,9 @@
 """
-CodeEval File Size
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/26/
+CodeEval File Size - https://www.codeeval.com/open_challenges/26/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+
+Print the size of a file in bytes
 """
 import sys
 import os

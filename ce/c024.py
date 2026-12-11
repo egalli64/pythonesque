@@ -1,14 +1,11 @@
 """
-CodeEval Sum of Integers from File
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/24/
+CodeEval Sum of Integers from File - https://www.codeeval.com/open_challenges/24/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+
+Print out the sum of integers read from a file.
 """
 import sys
-
-
-def solution(line):
-    pass
 
 if __name__ == '__main__':
     test_cases = open(sys.argv[1], 'r')
