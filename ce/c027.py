@@ -1,17 +1,10 @@
 """
-CodeEval Decimal to Binary
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/27/
+CodeEval Decimal to Binary - https://www.codeeval.com/open_challenges/27/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
-import sys
 
 
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        for test in test_cases:
-            print('{:b}'.format(int(test.rstrip('\n'))))
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
+def solution(s: str) -> str:
+    """Given a base 10 integer representation, return its binary representation."""
+    return bin(int(s))[2:]
