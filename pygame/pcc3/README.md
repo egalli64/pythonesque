@@ -3,7 +3,6 @@
 - https://nostarch.com/python-crash-course-3rd-edition
 - https://ehmatthes.github.io/pcc_3e
 - My notes: https://github.com/egalli64/pythonesque/ pygame/pcc3 folder
-- Ensure pygame is available: pip install pygame-ce
 
 ## Chapter 12 - A Ship that fires bullets
 - 1 [Game setup](c12/1)
