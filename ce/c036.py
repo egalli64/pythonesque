@@ -1,13 +1,13 @@
 """
-CodeEval Message Decoding
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/2017/03/codeeval-message-decoding.html
-      https://www.codeeval.com/open_challenges/36/
+CodeEval Message Decoding - https://www.codeeval.com/open_challenges/36/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+Info: http://thisthread.blogspot.com/2017/03/codeeval-message-decoding.html
 """
-import sys
+from typing import Generator
 
 
-def key_generator():
+def key_generator() -> Generator:
     size = 1
     cur = 0
     while True:
@@ -19,7 +19,7 @@ def key_generator():
             cur += 1
 
 
-def solution(line):
+def solution(line: str) -> str:
     mapping = {}
     i = 0
     for key in key_generator():
@@ -36,19 +36,10 @@ def solution(line):
             break
         i += 3
         while True:
-            chunk = line[i:i+size]
+            chunk = line[i:i + size]
             i += size
             if chunk not in mapping:
                 break
             result.append(mapping[chunk])
 
     return ''.join(result)
-
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        for test in test_cases:
-            print(solution(test.rstrip('\n')))
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
