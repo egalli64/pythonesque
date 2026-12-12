@@ -1,29 +1,18 @@
 """
-CodeEval Double Squares
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/33/
+CodeEval Double Squares - https://www.codeeval.com/open_challenges/33/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+
+Count how many double squares are for the given input value.
 """
-import sys
 import math
 
 
-def solution(line):
-    value = int(line)
+def solution(x: int) -> int:
     result = 0
-    for i in range(int(math.sqrt(value // 2)) + 1):
-        j = math.sqrt(value - i ** 2)
+    for i in range(int(math.sqrt(x // 2)) + 1):
+        j = math.sqrt(x - (i * i))
         if j.is_integer():
             result += 1
 
     return result
-
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        test_cases.readline()
-        for test in test_cases:
-            print(solution(test.rstrip('\n')))
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
