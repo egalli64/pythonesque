@@ -1,21 +1,12 @@
 """
-CodeEval Rightmost Char
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/31/
+CodeEval Rightmost Char - https://www.codeeval.com/open_challenges/31/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+
+Find the rightmost position (or -1) of the given character in the target string
 """
-import sys
 
 
-def solution(line):
-    string, c = line.split(',')
-    return string.rfind(c)
-
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        for test in test_cases:
-            print(solution(test.rstrip('\n')))
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
+def solution(line: str) -> int:
+    target, c = line.split(',')
+    return target.rfind(c)
