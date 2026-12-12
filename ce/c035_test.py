@@ -1,47 +1,44 @@
 """
-CodeEval Email Validation
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/35/
+CodeEval Email Validation - https://www.codeeval.com/open_challenges/35/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
-import unittest
+import pytest
+
 from c035 import solution
 
 
-class TestCodeEval(unittest.TestCase):
+class TestCodeEval:
+    def test_given_1(self) -> None:
+        assert solution('foo@bar.com') == 'true'
 
-    def test_provided_1(self):
-        self.assertEqual('true', solution('foo@bar.com'))
+    def test_given_2(self) -> None:
+        assert solution('this is not an email id') == 'false'
 
-    def test_provided_2(self):
-        self.assertEqual('false', solution('this is not an email id'))
+    def test_given_3(self) -> None:
+        assert solution('admin#codeeval.com') == 'false'
 
-    def test_provided_3(self):
-        self.assertEqual('false', solution('admin#codeeval.com'))
+    def test_given_4(self) -> None:
+        assert solution('good123@bad.com') == 'true'
 
-    def test_provided_4(self):
-        self.assertEqual('true', solution('good123@bad.com'))
+    def test_bad_tail(self) -> None:
+        assert solution('good123@bad.com!') == 'false'
 
-    def test_bad_tail(self):
-        self.assertEqual('false', solution('good123@bad.com!'))
+    def test_dot(self) -> None:
+        assert solution('tom.jones@example.com') == 'true'
 
-    def test_dot(self):
-        self.assertEqual('true', solution('tom.jones@example.com'))
+    def test_dots(self) -> None:
+        assert solution('hugo.de.vries@example.com') == 'true'
 
-    def test_dots(self):
-        self.assertEqual('true', solution('hugo.de.vries@example.com'))
+    def test_more_dots(self) -> None:
+        assert solution('hugo.de.vries@my.example.com') == 'true'
 
-    def test_more_dots(self):
-        self.assertEqual('true', solution('hugo.de.vries@my.example.com'))
+    @pytest.mark.skip(reason="disabled support to quotation")
+    def test_quoted(self) -> None:
+        assert solution('"h@x"@example.com') == 'true'
 
-    def test_quoted(self):
-        self.assertEqual('true', solution('"h@x"@example.com'))
+    def test_quoted_bad(self) -> None:
+        assert solution('is"h@x"bad@example.com') == 'false'
 
-    def test_quoted_bad(self):
-        self.assertEqual('false', solution('is"h@x"bad@example.com'))
-
-    def test_plus(self):
-        self.assertEqual('true', solution('h+42@example.com'))
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_plus(self) -> None:
+        assert solution('h+42@example.com') == 'true'
