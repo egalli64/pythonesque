@@ -1,24 +1,18 @@
 """
-CodeEval Self Describing Numbers
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/2017/03/codeeval-self-describing-numbers.html
-      https://www.codeeval.com/open_challenges/40/
+CodeEval Self Describing Numbers - https://www.codeeval.com/open_challenges/40/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+Info: http://thisthread.blogspot.com/2017/03/codeeval-self-describing-numbers.html
 """
-import unittest
 from c040 import solution
 
 
-class TestCodeEval(unittest.TestCase):
+class TestCodeEval:
+    def test_given_1(self) -> None:
+        assert solution('2020') is True
 
-    def test_provided_1(self):
-        self.assertEqual(1, solution('2020'))
+    def test_given_2(self) -> None:
+        assert solution('22') is False
 
-    def test_provided_2(self):
-        self.assertEqual(0, solution('22'))
-
-    def test_provided_3(self):
-        self.assertEqual(1, solution('1210'))
-
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_given_3(self) -> None:
+        assert solution('1210') is True
