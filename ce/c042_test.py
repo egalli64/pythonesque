@@ -1,25 +1,20 @@
 """
-CodeEval Ugly Numbers
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/42/
+CodeEval Ugly Numbers - https://www.codeeval.com/open_challenges/42/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
 """
-import unittest
 from c042 import solution
 
 
-class TestCodeEval(unittest.TestCase):
-    def test_provided_1(self):
-        self.assertEqual(0, solution('1'))
+class TestCodeEval:
+    def test_given_1(self):
+        assert solution('1') == 0
 
-    def test_provided_2(self):
-        self.assertEqual(1, solution('9'))
+    def test_given_2(self):
+        assert solution('9') == 1
 
-    def test_provided_3(self):
-        self.assertEqual(6, solution('011'))
+    def test_given_3(self):
+        assert solution('011') == 6
 
-    def test_provided_4(self):
-        self.assertEqual(64, solution('12345'))
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_given_4(self):
+        assert solution('12345') == 64
