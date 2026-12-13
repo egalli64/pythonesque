@@ -3,19 +3,26 @@ My PyGame CE tutorial: https://github.com/egalli64/pythonesque/ pygame/my folder
 
 An Object-Oriented Hello PyGame app
 """
+from pathlib import Path
+import logging.config
+
 import pygame
 
-TITLE = "Objectified Hello"
-WIN_SIZE = (300, 300)
+TITLE = "Hello, pygame-ce (w/class)!"
+WIN_SIZE = (500, 300)
 FPS = 30
-BACKGROUND_COLOR = "blue"
+BACKGROUND_COLOR = "darkgray"
+
+LOG_CONF = Path(__file__).resolve().parents[1] / "logging.conf"
+log = logging.getLogger(__name__)
 
 
 class Game:
-    def __init__(self, window: pygame.Window, screen: pygame.Surface) -> None:
+    def __init__(self, window: pygame.Window) -> None:
+        log.info("Window size is %s", window.size)
+
         self.window = window
-        self.screen = screen
-        self.viewport = screen.get_rect()
+        self.screen = window.get_surface()
         self.running = True
 
     def run(self) -> None:
@@ -31,11 +38,11 @@ class Game:
         for event in pygame.event.get():
             match event.type:
                 case pygame.QUIT:
+                    log.info("Quit the window")
                     self.running = False
-                case pygame.KEYDOWN:
-                    match event.key:
-                        case pygame.K_ESCAPE:
-                            self.running = False
+                case pygame.KEYDOWN if event.key == pygame.K_ESCAPE:
+                    log.info("Quit by escape")
+                    self.running = False
 
     def draw(self) -> None:
         self.screen.fill(BACKGROUND_COLOR)
@@ -43,12 +50,13 @@ class Game:
 
 
 if __name__ == "__main__":
+    logging.config.fileConfig(LOG_CONF, disable_existing_loggers=False)
+
     pygame.init()
+    # Decoupling the Game object from the actual window provider (to allow mock testing)
     main_window = pygame.Window(TITLE, WIN_SIZE)
-    main_surface = main_window.get_surface()
 
     try:
-        # Decoupling the Game object from the actual window and surface provider
-        Game(main_window, main_surface).run()
+        Game(main_window).run()
     finally:
         pygame.quit()
