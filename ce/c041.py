@@ -1,14 +1,13 @@
 """
-CodeEval Array Absurdity
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/41/
+CodeEval Array Absurdity - https://www.codeeval.com/open_challenges/41/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+Given an n-sized tuple containing values in 0 ... n-2 with just one duplicated value.
+Find the duplicated value.
 """
-import sys
 
 
-def solution(line):
-    data = [int(x) for x in line.split(';')[1].split(',')]
+def solution(data: tuple) -> int:
     values = set()
     for value in data:
         if value in values:
@@ -16,11 +15,4 @@ def solution(line):
         else:
             values.add(value)
 
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        for test in test_cases:
-            print(solution(test.rstrip('\n')))
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
+    raise ValueError("Unexpected tuple in input")
