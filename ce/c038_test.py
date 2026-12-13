@@ -1,23 +1,18 @@
 """
-CodeEval String List
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/2017/03/codeeval-string-list.html
-      https://www.codeeval.com/open_challenges/38/
+CodeEval String List - https://www.codeeval.com/open_challenges/38/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+Info: http://thisthread.blogspot.com/2017/03/codeeval-string-list.html
 """
-import unittest
 from c038 import solution
 
 
-class TestCodeEval(unittest.TestCase):
+class TestCodeEval:
+    def test_given_1(self):
+        assert solution('1,aa') == 'a'
 
-    def test_provided_1(self):
-        self.assertEqual('a', solution('1,aa'))
+    def test_given_2(self):
+        assert solution('2,ab') == 'aa,ab,ba,bb'
 
-    def test_provided_2(self):
-        self.assertEqual('aa,ab,ba,bb', solution('2,ab'))
-
-    def test_provided_3(self):
-        self.assertEqual('ooo,oop,opo,opp,poo,pop,ppo,ppp', solution('3,pop'))
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_given_3(self):
+        assert solution('3,pop') == 'ooo,oop,opo,opp,poo,pop,ppo,ppp'
