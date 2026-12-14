@@ -1,23 +1,18 @@
 """
-CodeEval Following Integer
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/2017/03/codeeval-following-integer.html
-      https://www.codeeval.com/open_challenges/44/
+CodeEval Following Integer - https://www.codeeval.com/open_challenges/44/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+Info: http://thisthread.blogspot.com/2017/03/codeeval-following-integer.html
 """
-import unittest
 from c044 import solution
 
 
-class TestCodeEval(unittest.TestCase):
+class TestCodeEval:
+    def test_given_1(self):
+        assert solution('115') == 151
 
-    def test_provided_1(self):
-        self.assertEqual(151, solution('115'))
+    def test_given_2(self):
+        assert solution('842') == 2048
 
-    def test_provided_2(self):
-        self.assertEqual(2048, solution('842'))
-
-    def test_provided_3(self):
-        self.assertEqual(80000, solution('8000'))
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_given_3(self):
+        assert solution('8000') == 80000
