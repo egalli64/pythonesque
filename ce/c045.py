@@ -1,20 +1,21 @@
 """
-CodeEval Reverse And Add
-author: Manny egalli64@gmail.com
-info: http://thisthread.blogspot.com/
-      https://www.codeeval.com/open_challenges/45/
+CodeEval Reverse And Add - https://www.codeeval.com/open_challenges/45/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+Given an integer (as string), reverse its digits and add the resulting number to the original one.
+Repeat until you get a palindrome.
+Return the number of iterations required to get a palindrome, and the result.
 """
-import sys
 
 
-def is_palindrome(string):
-    for i in range(len(string) // 2):
-        if string[i] != string[-i-1]:
+def is_palindrome(s: str) -> bool:
+    for i in range(len(s) // 2):
+        if s[i] != s[-i - 1]:
             return False
     return True
 
 
-def solution(line):
+def solution(line: str) -> str:
     count = 0
 
     while True:
@@ -22,12 +23,4 @@ def solution(line):
         current = int(line) + int(line[::-1])
         line = str(current)
         if is_palindrome(line):
-            return '{} {}'.format(count, current)
-
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        with open(sys.argv[1], 'r') as file:
-            for test in file:
-                print(solution(test.rstrip('\n')))
-    else:
-        print('Data filename expected as argument!')
+            return f'{count} {current}'
