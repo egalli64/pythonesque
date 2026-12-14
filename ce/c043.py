@@ -1,20 +1,21 @@
 """
-CodeEval Jolly Jumpers
-author: Manny egalli64@gmail.com
-info: https://www.codeeval.com/open_challenge_scores/?pkbid=43
-      https://www.codeeval.com/
+CodeEval Jolly Jumpers - https://www.codeeval.com/open_challenges/43/
+
+My repo: https://github.com/egalli64/pythonesque folder ce
+
+Check if the given non-empty sequence is a Jolly Jumper,
+meaning: the absolute values of the differences between successive elements take on all possible values 1 through len - 1
 """
-import sys
 
 
-def solution(line):
+def solution(line: str) -> bool:
     size, *data = map(int, line.split())
     if len(data) != size:
         return False
 
     gaps = set()
     for i in range(1, len(data)):
-        gap = abs(data[i] - data[i-1])
+        gap = abs(data[i] - data[i - 1])
         if gap in gaps:
             return False
         else:
@@ -23,12 +24,3 @@ def solution(line):
         if i not in gaps:
             return False
     return True
-
-if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        test_cases = open(sys.argv[1], 'r')
-        for test in test_cases:
-            print('Jolly' if solution(test.rstrip('\n')) else 'Not jolly')
-        test_cases.close()
-    else:
-        print('Data filename expected as argument!')
